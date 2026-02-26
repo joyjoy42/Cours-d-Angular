@@ -1,1 +1,58 @@
-<p>list-demande works!</p>
+<div class="container mt-4">
+    <h2>Liste des Demandes de Rendez-vous</h2>
+
+    <div class="row mb-3 filters">
+        <div class="col-md-4">
+            <label for="statusFilter">Filtrer par Statut :</label>
+            <select id="statusFilter" class="form-control" [(ngModel)]="selectedStatus" (change)="onFilterChange()">
+                <option [ngValue]="undefined">Tous les statuts</option>
+                <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="specialtyFilter">Filtrer par Spécialité :</label>
+            <select id="specialtyFilter" class="form-control" [(ngModel)]="selectedSpecialty"
+                (change)="onFilterChange()">
+                <option [ngValue]="undefined">Toutes les spécialités</option>
+                <option *ngFor="let spec of specialties" [value]="spec">{{ spec }}</option>
+            </select>
+        </div>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>PATIENT</th>
+                <th>DATE</th>
+                <th>SPÉCIALITÉ</th>
+                <th>STATUT</th>
+                <th>MOTIF</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let appointment of appointments">
+                <td>{{ appointment.patientName }}</td>
+                <td>{{ appointment.date | date:'dd/MM/yyyy' }}</td>
+                <td>{{ appointment.specialty }}</td>
+                <td>
+                    <span class="badge" [ngClass]="{
+            'bg-warning': appointment.status === 'En attente',
+            'bg-success': appointment.status === 'Confirmé',
+            'bg-danger': appointment.status === 'Annulé',
+            'bg-info': appointment.status === 'Terminé'
+          }">
+                        {{ appointment.status }}
+                    </span>
+                </td>
+                <td>{{ appointment.reason }}</td>
+            </tr>
+            <tr *ngIf="appointments.length === 0">
+                <td colspan="5" class="text-center">Aucune demande trouvée.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <app-pagination [totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+        (pageChange)="onPageChange($event)">
+    </app-pagination>
+</div>
