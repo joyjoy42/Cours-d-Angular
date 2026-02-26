@@ -14,6 +14,7 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
 })
 export class ListDemandeComponent implements OnInit {
   appointments: Appointment[] = [];
+  loading: boolean = false;
   totalItems: number = 0;
   currentPage: number = 1;
   itemsPerPage: number = 5;
@@ -33,6 +34,7 @@ export class ListDemandeComponent implements OnInit {
   }
 
   loadAppointments(): void {
+    this.loading = true;
     this.appointmentService.getAppointments(
       this.currentPage,
       this.itemsPerPage,
@@ -41,6 +43,7 @@ export class ListDemandeComponent implements OnInit {
     ).subscribe(response => {
       this.appointments = response.data;
       this.totalItems = response.total;
+      this.loading = false;
     });
   }
 

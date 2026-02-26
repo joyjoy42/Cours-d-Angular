@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable, of, delay } from 'rxjs';
 import { Appointment, AppointmentStatus, PaginatedResponse } from '../models/appointment.model';
 
 @Injectable({
@@ -45,12 +45,12 @@ export class AppointmentService {
             total: filteredData.length,
             page,
             limit
-        });
+        }).pipe(delay(800));
     }
 
     getSpecialties(): Observable<string[]> {
         const specialties = [...new Set(this.appointments.map(a => a.specialty))];
-        return of(specialties);
+        return of(specialties).pipe(delay(500));
     }
 
     getStatuses(): AppointmentStatus[] {

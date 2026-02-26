@@ -30,25 +30,34 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let appointment of appointments">
-                <td>{{ appointment.patientName }}</td>
-                <td>{{ appointment.date | date:'dd/MM/yyyy' }}</td>
-                <td>{{ appointment.specialty }}</td>
-                <td>
-                    <span class="badge" [ngClass]="{
-            'bg-warning': appointment.status === 'En attente',
-            'bg-success': appointment.status === 'Confirmé',
-            'bg-danger': appointment.status === 'Annulé',
-            'bg-info': appointment.status === 'Terminé'
-          }">
-                        {{ appointment.status }}
-                    </span>
+            <tr *ngIf="loading">
+                <td colspan="5" class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                    </div>
                 </td>
-                <td>{{ appointment.reason }}</td>
             </tr>
-            <tr *ngIf="appointments.length === 0">
-                <td colspan="5" class="text-center">Aucune demande trouvée.</td>
-            </tr>
+            <ng-container *ngIf="!loading">
+                <tr *ngFor="let appointment of appointments">
+                    <td>{{ appointment.patientName }}</td>
+                    <td>{{ appointment.date | date:'dd/MM/yyyy' }}</td>
+                    <td>{{ appointment.specialty }}</td>
+                    <td>
+                        <span class="badge" [ngClass]="{
+                'bg-warning': appointment.status === 'En attente',
+                'bg-success': appointment.status === 'Confirmé',
+                'bg-danger': appointment.status === 'Annulé',
+                'bg-info': appointment.status === 'Terminé'
+              }">
+                            {{ appointment.status }}
+                        </span>
+                    </td>
+                    <td>{{ appointment.reason }}</td>
+                </tr>
+                <tr *ngIf="appointments.length === 0">
+                    <td colspan="5" class="text-center">Aucune demande trouvée.</td>
+                </tr>
+            </ng-container>
         </tbody>
     </table>
 
